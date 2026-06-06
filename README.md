@@ -1,97 +1,608 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Astrology Platform Mobile Application
+
+## Overview
+
+This project is a React Native application built using Clean Architecture and Feature-Based Modular Architecture.
+
+The platform supports two primary user roles:
+
+1. Customer
+2. Astrologer
+
+The application provides:
+
+* Authentication
+* Profile Management
+* Astrologer Discovery
+* Booking Management
+* Chat
+* Audio Calls
+* Video Calls
+* Wallet
+* Payments
+* Notifications
+* Reviews & Ratings
+* Real-Time Status Updates
+
+---
+
+# Technology Stack
+
+| Layer            | Technology               |
+| ---------------- | ------------------------ |
+| Framework        | React Native             |
+| Language         | TypeScript               |
+| Architecture     | Clean Architecture       |
+| Modularization   | Feature Modules          |
+| State Management | Redux Toolkit            |
+| API Layer        | Apollo GraphQL           |
+| Navigation       | React Navigation         |
+| Local Storage    | MMKV                     |
+| Forms            | React Hook Form          |
+| Validation       | Zod                      |
+| Notifications    | Firebase Cloud Messaging |
+| Analytics        | Firebase Analytics       |
+| Crash Reporting  | Firebase Crashlytics     |
+
+---
+
+# Architecture Principles
+
+The project follows:
+
+* Separation of Concerns
+* Single Responsibility Principle
+* Dependency Inversion
+* Feature Isolation
+* Scalable Modular Design
+
+Application Flow:
+
+```
+Presentation
+↓
+Redux State
+↓
+Use Case
+↓
+Repository Interface
+↓
+Repository Implementation
+↓
+Apollo Client
+↓
+GraphQL Backend
+```
+
+---
+
+# High Level Folder Structure
+
+```
+src/
+│
+├── app/
+├── core/
+├── shared/
+├── features/
+└── assets/
+```
+
+---
+
+# Application Layer
+
+Responsible for application bootstrap.
+
+`src/app/`
+
+```
+app/
+├── navigation/
+├── providers/
+├── store/
+└── App.tsx
+```
+
+Responsibilities:
+
+* Navigation
+* Redux Store
+* Apollo Provider
+* Global Providers
+* App Initialization
+
+---
+
+# Core Layer
+
+Contains reusable infrastructure.
+
+`src/core/`
+
+```
+core/
+├── graphql/
+├── storage/
+├── analytics/
+├── permissions/
+├── constants/
+├── config/
+└── localization/
+```
+
+Responsibilities:
+
+* Networking
+* Storage
+* Environment Configuration
+* Analytics
+* Shared Infrastructure
+
+---
+
+# Shared Layer
+
+Reusable components and utilities.
+
+`src/shared/`
+
+```
+shared/
+├── components/
+├── hooks/
+├── theme/
+├── utils/
+├── constants/
+└── types/
+```
+
+Examples:
+
+* Button
+* Loader
+* Modal
+* Avatar
+* App Typography
+* Theme Tokens
+
+---
+
+# Features Layer
+
+Each business feature owns its complete implementation.
+
+```
+features/
+├── auth/
+├── astrologers/
+├── booking/
+├── wallet/
+├── chat/
+├── calls/
+├── payments/
+├── notifications/
+├── profile/
+└── settings/
+```
+
+---
+
+# Feature Architecture
+
+Every feature follows Clean Architecture.
+
+```
+features/
+└── booking/
+    │
+    ├── presentation/
+    │
+    ├── domain/
+    │
+    ├── data/
+    │
+    └── state/
+```
+
+---
+
+# Presentation Layer
+
+```
+presentation/
+├── screens/
+├── components/
+├── hooks/
+└── navigation/
+```
+
+Responsibilities:
+
+* UI Rendering
+* User Interaction
+* Navigation
+* Form Handling
+
+Rules:
+
+* No API Calls
+* No Business Logic
+* No Direct Storage Access
+
+---
+
+# Domain Layer
+
+Contains business logic.
+
+```
+domain/
+├── models/
+├── repository/
+└── usecases/
+```
+
+Examples:
+
+```
+models/
+├── User.ts
+├── Booking.ts
+├── Wallet.ts
+
+usecases/
+├── LoginUseCase.ts
+├── CreateBookingUseCase.ts
+├── CreatePaymentUseCase.ts
+
+repository/
+├── AuthRepository.ts
+├── BookingRepository.ts
+```
+
+Responsibilities:
+
+* Business Rules
+* Validation Rules
+* Repository Contracts
+
+---
+
+# Data Layer
+
+Responsible for implementation details.
+
+```
+data/
+├── graphql/
+├── repository/
+└── mapper/
+
+graphql/
+├── queries.ts
+├── mutations.ts
+├── subscriptions.ts
+└── fragments.ts
+```
+
+Responsibilities:
+
+* Apollo Communication
+* DTO Mapping
+* Repository Implementation
+
+---
+
+# State Layer
+
+Redux Toolkit state management.
+
+```
+state/
+├── authSlice.ts
+├── authThunk.ts
+├── selectors.ts
+└── types.ts
+```
+
+Responsibilities:
+
+* Global Feature State
+* Async Operations
+* State Updates
+
+---
+
+# Redux Responsibilities
+
+Redux should contain:
+
+* Authentication State
+* User State
+* Call State
+* Notification State
+* Wallet Summary
+* Application Settings
+* Feature Flags
+
+Do NOT store:
+
+* Form Inputs
+* Search Text
+* Modal Visibility
+* Bottom Sheet State
+* Temporary Screen State
+
+Use local component state for UI-only data.
+
+---
+
+# Apollo Client Architecture
+
+Apollo is responsible for:
+
+* GraphQL Queries
+* Mutations
+* Subscriptions
+* Caching
+
+`core/graphql/`
+
+```
+graphql/
+├── ApolloClient.ts
+├── cache.ts
+├── authLink.ts
+├── errorLink.ts
+└── websocketLink.ts
+```
+
+---
+
+# GraphQL Organization
+
+Feature-specific GraphQL files.
+
+Example: `features/astrologers/data/graphql/`
+
+```
+graphql/
+├── queries.ts
+├── mutations.ts
+├── subscriptions.ts
+└── fragments.ts
+```
+
+Examples:
+
+* GetAstrologers
+* GetAstrologerDetails
+* GetReviews
+
+---
+
+# Navigation Architecture
+
+```
+navigation/
+├── RootNavigator.tsx
+├── AuthNavigator.tsx
+├── CustomerNavigator.tsx
+└── AstrologerNavigator.tsx
+```
+
+Role-based Navigation:
+
+```
+if (!user)     → AuthNavigator
+if Customer    → CustomerNavigator
+if Astrologer  → AstrologerNavigator
+```
+
+---
+
+# Storage Strategy
+
+MMKV is used for:
+
+* Access Token
+* Refresh Token
+* User Preferences
+* Language Selection
+* Theme
+
+Never store:
+
+* Sensitive payment information
+* Card information
+
+---
+
+# Feature List
+
+### Customer Features
+
+* Authentication
+* Astrologer Listing
+* Astrologer Details
+* Book Consultation
+* Wallet Recharge
+* Chat
+* Audio Call
+* Video Call
+* Payment History
+* Notifications
+* Reviews
+
+### Astrologer Features
+
+* Authentication
+* Availability Management
+* Earnings Dashboard
+* Consultation Requests
+* Chat
+* Audio Call
+* Video Call
+* Wallet
+* Profile Management
+
+---
+
+# Naming Convention
+
+| Type         | Example                  |
+| ------------ | ------------------------ |
+| Components   | `LoginScreen.tsx`        |
+| Components   | `WalletCard.tsx`         |
+| Components   | `BookingItem.tsx`        |
+| Hooks        | `useAuth.ts`             |
+| Hooks        | `useBooking.ts`          |
+| Use Cases    | `LoginUseCase.ts`        |
+| Use Cases    | `CreateBookingUseCase.ts`|
+| Repositories | `AuthRepository.ts`      |
+| Repositories | `BookingRepository.ts`   |
+| Redux        | `authSlice.ts`           |
+| Redux        | `bookingSlice.ts`        |
+| Redux        | `walletSlice.ts`         |
+| GraphQL      | `queries.ts`             |
+| GraphQL      | `mutations.ts`           |
+| GraphQL      | `subscriptions.ts`       |
+
+---
+
+# Development Rules
+
+### Rule 1 — Never call Apollo Client inside Screens
+
+Incorrect:
+```ts
+apolloClient.query(...)
+```
+
+Correct:
+```
+Screen → Thunk → UseCase → Repository → Apollo
+```
+
+---
+
+### Rule 2 — Never put business logic inside UI
+
+Incorrect:
+```ts
+if (walletBalance < 100)
+```
+
+Correct:
+```ts
+WalletUseCase
+```
+
+---
+
+### Rule 3 — Business logic belongs inside UseCases
+
+---
+
+### Rule 4 — Repositories must hide implementation details
+
+UI should never know whether data comes from:
+
+* Apollo
+* REST
+* MMKV
+* Firebase
+
+---
+
+### Rule 5 — Every feature should be isolated
+
+Features must not directly depend on each other.
+
+Shared functionality belongs inside `shared/` or `core/`.
+
+---
+
+# Git Strategy
+
+```
+main
+develop
+feature/auth
+feature/booking
+feature/chat
+feature/wallet
+release/v1.0.0
+hotfix/login-fix
+```
+
+---
+
+# Pull Request Checklist
+
+Before creating a PR:
+
+- [ ] No business logic in UI
+- [ ] No Apollo usage inside screens
+- [ ] No `any` types
+- [ ] Proper TypeScript interfaces
+- [ ] Feature boundaries respected
+- [ ] Redux selectors used
+- [ ] Unit tests added
+- [ ] GraphQL operations organized
+
+---
 
 # Getting Started
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Start Metro
 
 ```sh
-# Using npm
 npm start
-
-# OR using Yarn
+# OR
 yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+## Run on Android
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
+# OR
 yarn android
 ```
 
-### iOS
+## Run on iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Install CocoaPods dependencies (first clone or after updating native deps):
 
 ```sh
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Then run:
 
 ```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
+# OR
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+# Long-Term Goal
 
-## Step 3: Modify your app
+The architecture should support:
 
-Now that you have successfully run the app, let's make changes!
+* Multiple development teams
+* Feature scalability
+* Easy testing
+* High maintainability
+* Future platform growth
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+without major refactoring.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This architecture is considered the baseline standard for the Astrology Platform project.
